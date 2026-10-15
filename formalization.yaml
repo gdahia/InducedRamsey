@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An exponential upper bound for induced Ramsey numbers"
+  description: >-
+    Lean 4 formalization of the main results of "An exponential upper bound for induced Ramsey
+    numbers" by Lucas Aragão, Marcelo Campos, Gabriel Dahia, Rafael Filipe and João Pedro
+    Marciano (arXiv:2509.22629). There is a constant C > 0 such that, for every r ≥ 2 and every
+    graph H on k vertices, some graph on at most r^(Crk) vertices has a monochromatic induced
+    copy of H in every colouring of its edges with r colours. For r = 2 this is the bound 2^(Ck)
+    conjectured by Erdős.
+  authors:
+    - "Gabriel Dahia"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Gabriel Dahia"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C55", "05D10", "05C80"]
+
+sources:
+  - title: "An exponential upper bound for induced Ramsey numbers"
+    authors:
+      - "Lucas Aragão"
+      - "Marcelo Campos"
+      - "Gabriel Dahia"
+      - "Rafael Filipe"
+      - "João Pedro Marciano"
+    id: "arXiv:2509.22629"
+    type: "paper"
+    location: "Theorems 1.1 and 1.2"
+    relationship: "formalizes"
+    note: >-
+      The paper whose main results this project formalizes, posted at
+      https://arxiv.org/abs/2509.22629. See fidelity.divergences for the differences from it.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib provides edge colourings, SimpleGraph.EdgeLabeling, and induced embeddings of
+      graphs, H ↪g G.
+
+status:
+  scope: >-
+    The project states Theorems 1.1 and 1.2 of the paper and derives Theorem 1.1 from Theorem
+    1.2. The proof of Theorem 1.2 is not formalized yet. Challenge.lean contains two statement
+    placeholders.
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean 4, Mathlib and a shell. The agent set up the repository, read the arXiv source of
+        the paper, wrote the statements and checked them with the Lean compiler.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        One instruction to set up the repository as a Palomar submission in the layout of the
+        author's other repositories, with the latest stable Lean and Mathlib.
+  spend_usd: "not tracked"
+  notes: >-
+    Claude Code wrote the Lean code, the README and this file at the request of Gabriel Dahia.
+
+fidelity:
+  divergences: >-
+    The paper bounds the induced Ramsey number, the least number of vertices of such a graph.
+    The Lean statements assert that a graph on at most r^(Crk) vertices with the property
+    exists, which avoids defining the induced Ramsey number as an infimum over a set that could
+    be empty. The vertex set of H is Fin k.
+
+review:
+  status: "not reviewed"
+  reviewers: []
+  notes: >-
+    The statements have not been reviewed yet.
+
+alignment:
+  namespace: "SimpleGraph"
+  statements:
+    - source: "Theorem 1.2"
+      lean: "SimpleGraph.exists_inducedArrows_card_le_rpow"
+      module: "InducedRamsey.UpperBound"
+      status: "stated"
+    - source: "Theorem 1.1"
+      lean: "SimpleGraph.exists_inducedArrows_two_card_le_rpow"
+      module: "InducedRamsey.UpperBound"
+      status: "proved"
+      note: "Derived from Theorem 1.2."
+    - source: "The relation G →ind H, for r colours"
+      lean: "SimpleGraph.InducedArrows"
+      module: "InducedRamsey.InducedArrows"
+
+acknowledgements: "Lean 4 and Mathlib; the Palomar registry template."
