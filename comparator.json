@@ -2,8 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "SimpleGraph.exists_inducedArrows_card_le_rpow",
-    "SimpleGraph.exists_inducedArrows_two_card_le_rpow"
+    "SimpleGraph.exists_inducedArrows'",
+    "SimpleGraph.exists_inducedArrows_two'",
+    "SimpleGraph.card_not_inducedArrowsUniversal_mul_le'"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

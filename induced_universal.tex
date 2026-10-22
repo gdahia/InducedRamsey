@@ -1,0 +1,396 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.25in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bs}{\mathbf{s}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\arrowind}{\xrightarrow{\ \ind\ }}
+
+\title{Induced Ramsey graphs that are universal in one colour}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Aragão, Campos, Dahia, Filipe and Marciano recently proved that every
+graph $H$ on $k$ vertices satisfies $R_{\ind}(H;r)\le r^{Crk}$, which
+resolves a conjecture of Erdős. We show that their argument gives the
+following stronger statement. If $n\ge r^{Crk}$, then with probability at
+least $1-2^{-n}$ the random graph $G(n,1/2)$ has the property that in every
+$r$-colouring of its edges there is a single colour that contains an induced
+monochromatic copy of every graph on $k$ vertices. Equivalently, the asymmetric induced Ramsey number
+satisfies $R_{\ind}(H_1,\dots,H_r)\le r^{Crk}$ whenever each $H_i$ has at
+most $k$ vertices. The bound is best possible up to the factor $\log r$ in the
+exponent.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple. For a graph $G$ and $U\subseteq V(G)$ we
+write $v(G)=|V(G)|$ and $G[U]$ for the subgraph induced by $U$. We write
+$[r]=\{1,\dots,r\}$, and an \emph{$r$-colouring} of $G$ is a map
+$c\colon E(G)\to[r]$. An \emph{induced copy} of a graph $H$ in $G$ is a set
+$L\subseteq V(G)$ with $G[L]\cong H$; it is \emph{monochromatic in colour $i$}
+under $c$ if every edge of $G[L]$ has colour $i$.
+
+Given graphs $H_1,\dots,H_r$, we write $G\arrowind(H_1,\dots,H_r)$ if for
+every $r$-colouring of $G$ there is some $i\in[r]$ such that $G$ contains an
+induced copy of $H_i$ that is monochromatic in colour $i$. The \emph{induced
+Ramsey number} $R_{\ind}(H_1,\dots,H_r)$ is the minimum of $v(G)$ over all
+graphs $G$ with $G\arrowind(H_1,\dots,H_r)$, and we write
+$R_{\ind}(H;r)=R_{\ind}(H,\dots,H)$ and $R_{\ind}(H)=R_{\ind}(H;2)$. These
+numbers are finite by the induced Ramsey theorem, proved independently by
+Deuber~\cite{Deu75}, by Erdős, Hajnal and Pósa~\cite{EHP75}, and by
+Rödl~\cite{Rod73}.
+
+Erdős~\cite{Erd75} conjectured that there is a constant $C$ such that
+$R_{\ind}(H)\le 2^{Ck}$ for every graph $H$ on $k$ vertices. Since
+$R_{\ind}(K_k)$ is the classical Ramsey number $R(k)$, this would be best
+possible up to the value of $C$. Kohayakawa, Prömel and Rödl~\cite{KPR98}
+proved that $R_{\ind}(H)\le k^{O(k\log k)}$, and Conlon, Fox and
+Sudakov~\cite{CFS12} improved this to $2^{O(k\log k)}$; see
+also~\cite{CFS15}. The conjecture was recently proved by Aragão, Campos,
+Dahia, Filipe and Marciano~\cite{ACDFM}, in the following stronger form.
+
+\begin{theorem}[\cite{ACDFM}]\label{thm:ACDFM}
+There is an absolute constant $C$ such that $R_{\ind}(H;r)\le r^{Crk}$ for
+every $r\ge2$ and every graph $H$ on $k$ vertices.
+\end{theorem}
+
+In fact they show that $G(n,1/2)$ with $n=r^{Crk}$ satisfies
+$G\arrowind(H,\dots,H)$ with very high probability, and a union bound shows
+that a single graph $G$ satisfies $G\arrowind(H,\dots,H)$ for every graph $H$
+on $k$ vertices simultaneously. In such a graph, however, the colour that
+contains $H$ may depend on $H$. Our main result is that the colour can be
+chosen independently of $H$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that the following holds for all
+integers $r\ge2$, $k\ge1$ and $n\ge r^{Crk}$. With probability at least
+$1-2^{-n}$, the random graph $G=G(n,1/2)$ has the following property. For
+every $r$-colouring $c$ of $G$ there is a colour $i\in[r]$ such that, for
+every graph $F$ on at most $k$ vertices, $G$ contains an induced copy of $F$
+that is monochromatic in colour $i$ under $c$.
+\end{theorem}
+
+If $G$ has the property in Theorem~\ref{thm:main} and $H_1,\dots,H_r$ have
+at most $k$ vertices each, then $G\arrowind(H_1,\dots,H_r)$. Conversely, if
+$G\arrowind(H_1,\dots,H_r)$ holds for every such $r$-tuple, then $G$ has this
+property, since otherwise for each colour $i$ we could choose a graph $H_i$
+with no induced copy in colour $i$. Theorem~\ref{thm:main} therefore gives
+the following bound on asymmetric induced Ramsey numbers.
+
+\begin{corollary}\label{cor:asym}
+There is an absolute constant $C$ such that
+$R_{\ind}(H_1,\dots,H_r)\le r^{Crk}$ for every $r\ge2$ and all graphs
+$H_1,\dots,H_r$ on at most $k$ vertices.
+\end{corollary}
+
+One can obtain a weaker form of Theorem~\ref{thm:main} directly from
+Theorem~\ref{thm:ACDFM}. Let $U_k$ be an \emph{induced-universal} graph for
+graphs on $k$ vertices, that is, a graph containing every graph on $k$
+vertices as an induced subgraph. Any graph $G$ with
+$G\arrowind(U_k,\dots,U_k)$ has the property in Theorem~\ref{thm:main}, since
+an induced subgraph of a monochromatic induced copy of $U_k$ is again a
+monochromatic induced copy. However, the smallest such $U_k$ has
+$(1+o(1))\,2^{(k-1)/2}$ vertices, by a result of Alon~\cite{Alo17}, so this
+approach gives only a doubly exponential bound $r^{O(r2^{k/2})}$.
+
+The proof of Theorem~\ref{thm:main} uses the main probabilistic lemma
+of~\cite{ACDFM} as a black box. That lemma is already stated for $r$-tuples
+of possibly different graphs, since the induction in~\cite{ACDFM} removes
+vertices from one colour at a time. The only change needed is in the
+reduction from Theorem~\ref{thm:ACDFM} to that lemma, which we carry out in
+Section~\ref{sec:proof}. In Section~\ref{sec:prelim} we recall the relevant
+definitions from~\cite{ACDFM}, and in Section~\ref{sec:remarks} we show that
+the bound in Theorem~\ref{thm:main} is close to optimal.
+
+\section{Preliminaries}\label{sec:prelim}
+
+In this section we recall the definitions and the key lemma of~\cite{ACDFM}.
+
+\begin{definition}\label{def:copies}
+Let $G$ be a graph, let $c$ be an $r$-colouring of $G$, let $i\in[r]$ and let
+$F$ be a graph. We write $\cI_i(F;G,c)$ for the $v(F)$-uniform hypergraph on
+vertex set $V(G)$ whose edges are the induced copies of $F$ in $G$ that are
+monochromatic in colour $i$ under $c$.
+\end{definition}
+
+Note that if $U\subseteq V(G)$ and $c'$ is the restriction of $c$ to
+$E(G[U])$, then $\cI_i(F;G[U],c')$ is the subhypergraph of $\cI_i(F;G,c)$
+induced by $U$.
+
+\begin{definition}\label{def:janson}
+Let $\cG$ be a hypergraph on a finite set $V$, and let
+$\nu\colon\cG\to[0,\infty)$. Define
+\[
+e(\nu)=\sum_{E\in\cG}\nu(E),
+\qquad
+d_\nu(L)=\sum_{E\in\cG,\,E\supseteq L}\nu(E)\quad(L\subseteq V),
+\]
+and, for $p\in(0,1]$,
+\[
+\Lambda_p(\nu)=\sum_{L\subseteq V,\,|L|\ge2}d_\nu(L)^2\,p^{-|L|}.
+\]
+For $p\in(0,1]$ and $R>0$, we say that $\cG$ is \emph{$(p,R)$-Janson} if
+there is a function $\nu\colon\cG\to[0,\infty)$ with
+$\Lambda_p(\nu)<e(\nu)^2/R$.
+\end{definition}
+
+\begin{observation}\label{obs:nonempty}
+If $R>0$ and $\cG$ is $(p,R)$-Janson, then $\cG$ is nonempty.
+\end{observation}
+
+\begin{proof}
+Since $\Lambda_p(\nu)\ge0$, we have $e(\nu)^2>0$. Hence $\nu(E)>0$ for some
+$E\in\cG$.
+\end{proof}
+
+Throughout the rest of the paper, $r\ge2$ and $k\ge1$ are fixed integers, and
+we set
+\begin{equation}\label{eq:constants}
+C_0=300,\qquad \delta=r^{-50},\qquad p=\frac{1}{2^{25}k^2r^4},
+\end{equation}
+as in~\cite{ACDFM}. An \emph{$r$-tuple} is a sequence
+$\bH=(H_1,\dots,H_r)$ of graphs, and we write
+$t(\bH)=\sum_{i=1}^r v(H_i)$.
+
+\begin{definition}\label{def:B}
+For an $r$-tuple $\bH=(H_1,\dots,H_r)$, let $\cB(\bH)$ be the set of graphs
+$G$ for which there is an $r$-colouring $c$ of $G$ such that, for every
+$i\in[r]$, the hypergraph $\cI_i(H_i;G,c)$ is not $(p,p\,v(G))$-Janson.
+\end{definition}
+
+\begin{definition}\label{def:E}
+For $\bs=(s_1,\dots,s_r)\in\mathbb{Z}_{\ge0}^r$, let $\cE(\bs)$ be the set of
+graphs $G$ such that $G[U]\notin\cB(\bF)$ for every $U\subseteq V(G)$ with
+$|U|\ge\delta\,v(G)/(8r)$ and every $r$-tuple $\bF=(F_1,\dots,F_r)$ with
+$v(F_i)\le s_i$ for each $i$ and $t(\bF)=s_1+\dots+s_r-1$.
+\end{definition}
+
+Both $\cB(\bH)$ and $\cE(\bs)$ depend on $r$ and $k$ through $p$ and $\delta$,
+and $\cB(\bH)$ depends on each $H_i$ only up to isomorphism. The following is
+the main technical result of~\cite{ACDFM}. Its proof is an induction on
+$t(\bH)$ that combines a hypergraph container theorem for sets that are not
+$(p,R)$-Janson with an embedding of $H_i$ one vertex at a time.
+
+\begin{lemma}[{\cite[Lemma~2.8]{ACDFM}}]\label{lem:key}
+Let $H_1,\dots,H_r$ be graphs with at most $k$ vertices, let
+$\bH=(H_1,\dots,H_r)$ and $\bs=(v(H_1),\dots,v(H_r))$, and let $t=t(\bH)$. If
+$n\ge r^{C_0(k+t)}$ and $G=G(n,1/2)$, then
+\[
+\Prob\big(G\in\cB(\bH)\cap\cE(\bs)\big)\le 2^{-\delta^2n^2}.
+\]
+\end{lemma}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $\mathcal{T}_k$ be the set of $r$-tuples $\bH$ such that each $H_i$ has
+at most $k$ vertices. The following lemma is~\cite[Claim~2.9]{ACDFM}, except
+that there the starting tuple is $(H,\dots,H)$. The proof is the same.
+
+\begin{lemma}\label{lem:reduction}
+Let $G$ be a graph on $n$ vertices, and suppose that $G\in\cB(\bH)$ for some
+$\bH\in\mathcal{T}_k$. Then there exist $U\subseteq V(G)$ and
+$\bH'=(H_1',\dots,H_r')\in\mathcal{T}_k$ such that
+\[
+|U|\ge\Big(\frac{\delta}{8r}\Big)^{rk-t(\bH')}n
+\qquad\text{and}\qquad
+G[U]\in\cB(\bH')\cap\cE\big(v(H_1'),\dots,v(H_r')\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Call a pair $(U,\bH')$ with $U\subseteq V(G)$ and $\bH'\in\mathcal{T}_k$
+\emph{admissible} if $G[U]\in\cB(\bH')$ and
+$|U|\ge(\delta/8r)^{rk-t(\bH')}n$. Since $t(\bH)\le rk$ and $\delta/8r<1$,
+the pair $(V(G),\bH)$ is admissible. Choose an admissible pair $(U,\bH')$
+with $t(\bH')$ as small as possible, and let $\bs=(v(H_1'),\dots,v(H_r'))$.
+
+Suppose that $G[U]\notin\cE(\bs)$. Then there exist $U'\subseteq U$ with
+$|U'|\ge\delta|U|/(8r)$ and an $r$-tuple $\bF$ with $v(F_i)\le v(H_i')\le k$
+for each $i$ and $t(\bF)=t(\bH')-1$, such that $G[U']\in\cB(\bF)$. In
+particular $\bF\in\mathcal{T}_k$, and
+\[
+|U'|\ge\frac{\delta}{8r}\Big(\frac{\delta}{8r}\Big)^{rk-t(\bH')}n
+=\Big(\frac{\delta}{8r}\Big)^{rk-t(\bF)}n.
+\]
+So $(U',\bF)$ is admissible and $t(\bF)<t(\bH')$, contradicting the choice
+of $(U,\bH')$. Hence $G[U]\in\cE(\bs)$.
+\end{proof}
+
+We now prove the following strengthening of Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:janson}
+Let $n\ge r^{5C_0rk}$ and $G=G(n,1/2)$. Then
+\[
+\Prob\Big(G\in\bigcup_{\bH\in\mathcal{T}_k}\cB(\bH)\Big)\le2^{-n}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $8r\le r^{50}$ for $r\ge2$, we have $\delta/(8r)\ge\delta^2$. Hence
+$(\delta/8r)^{rk-t}\ge\delta^{2rk}$ for every $0\le t\le rk$.
+
+Since $\cB(\bH)$ depends on each $H_i$ only up to isomorphism, we may restrict
+attention to the set $\mathcal{T}_k^*$ of tuples in $\mathcal{T}_k$ in which
+each $H_i$ has vertex set $\{1,\dots,j\}$ for some $0\le j\le k$. Then
+\[
+|\mathcal{T}_k^*|\le\Big((k+1)\,2^{\binom{k}{2}}\Big)^r\le2^{rk^2}.
+\]
+
+Suppose that $G\in\cB(\bH)$ for some $\bH\in\mathcal{T}_k$. By
+Lemma~\ref{lem:reduction}, there exist $\bH'\in\mathcal{T}_k^*$ and
+$U\subseteq V(G)$ with $|U|\ge\delta^{2rk}n$ such that
+$G[U]\in\cB(\bH')\cap\cE(\bs')$, where $\bs'=(v(H_1'),\dots,v(H_r'))$.
+
+Fix such $U$ and $\bH'$, and let $m=|U|$. Then $G[U]$ has the distribution of
+$G(m,1/2)$. Moreover, since $k+t(\bH')\le 2rk$,
+\[
+m\ge\delta^{2rk}n\ge r^{-100rk}\,r^{1500rk}=r^{1400rk}\ge r^{2C_0rk}
+\ge r^{C_0(k+t(\bH'))}.
+\]
+By Lemma~\ref{lem:key} applied to $G[U]$,
+\[
+\Prob\big(G[U]\in\cB(\bH')\cap\cE(\bs')\big)\le2^{-\delta^2m^2}
+\le2^{-\delta^{4rk+2}n^2}.
+\]
+
+There are at most $2^n$ choices for $U$, so by the union bound
+\[
+\Prob\Big(G\in\bigcup_{\bH\in\mathcal{T}_k}\cB(\bH)\Big)
+\le2^{\,n+rk^2-\delta^{4rk+2}n^2}.
+\]
+Finally, using $rk\ge1$, we have
+\[
+\delta^{4rk+2}n\ge r^{-200rk-100}\,r^{1500rk}\ge r^{1200rk}\ge3,
+\]
+so $\delta^{4rk+2}n^2\ge3n$. Also $rk^2\le n$, because
+$n\ge r^{1500rk}\ge r\,2^{1500k}$. Hence the exponent is at most $-n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $C=5C_0=1500$ and $n\ge r^{Crk}$. By Theorem~\ref{thm:janson}, with
+probability at least $1-2^{-n}$ we have $G\notin\cB(\bH)$ for every
+$\bH\in\mathcal{T}_k$. Fix such a graph $G$ and an $r$-colouring $c$ of $G$.
+
+Suppose that for every $i\in[r]$ there is a graph $F_i$ on at most $k$
+vertices with no induced copy in $G$ that is monochromatic in colour $i$.
+Then each $\cI_i(F_i;G,c)$ is empty. By Observation~\ref{obs:nonempty} it is
+therefore not $(p,pn)$-Janson, so $G\in\cB(F_1,\dots,F_r)$ by
+Definition~\ref{def:B}. This is a contradiction, so some colour $i$ contains
+an induced monochromatic copy of every graph on at most $k$ vertices.
+\end{proof}
+
+\begin{remark}
+The same argument gives a stronger conclusion. With probability at least
+$1-2^{-n}$, for every $r$-colouring $c$ of $G(n,1/2)$ there is a colour $i$
+such that $\cI_i(F;G,c)$ is $(p,pn)$-Janson for every graph $F$ on at most
+$k$ vertices. Indeed, if no such colour exists, then choosing for each $i$ a
+graph $F_i$ for which $\cI_i(F_i;G,c)$ is not $(p,pn)$-Janson gives
+$G\in\cB(F_1,\dots,F_r)$.
+\end{remark}
+
+\section{Concluding remarks}\label{sec:remarks}
+
+The bound in Theorem~\ref{thm:main} is close to optimal. If $G$ has the
+property in Theorem~\ref{thm:main}, then every $r$-colouring of $G$ has a
+monochromatic induced copy of $K_k$. Any $r$-colouring of the complete graph
+on $V(G)$ restricts to an $r$-colouring of $G$, so $v(G)\ge R_r(k)$, the
+$r$-colour Ramsey number of $K_k$.
+
+To bound $R_r(k)$ from below, let $k\ge3$ and set $\ell=\lfloor r/2\rfloor$.
+By a theorem of Erdős~\cite{Erd47}, there is a $2$-colouring $\chi$ of the
+complete graph on a set $X$ of size $m\ge\lfloor2^{k/2}\rfloor$ with no
+monochromatic $K_k$. Colour the complete graph on $X^\ell$ as follows. For
+distinct $x,y\in X^\ell$, let $j$ be the least index with $x_j\ne y_j$, and
+give $xy$ the colour $2j-1$ or $2j$ according to whether $\chi(x_jy_j)$ is
+$1$ or $2$. A clique with all edges of colour $2j-1$ or $2j$ consists of
+points that agree in the first $j-1$ coordinates and are pairwise distinct
+in coordinate $j$. Its projection onto coordinate $j$ is therefore a clique
+in $X$ that is monochromatic under $\chi$, and so has fewer than $k$
+vertices. This colouring uses at most $r$ colours, so
+$R_r(k)>m^{\lfloor r/2\rfloor}$. It follows that $R_r(k)\ge2^{ckr}$ for some
+absolute constant $c>0$ and all $k\ge3$.
+
+Comparing with the bound $r^{Crk}=2^{Crk\log_2r}$, the exponent in
+Theorem~\ref{thm:main} is optimal up to a factor of $O(\log r)$. In
+particular, for $r=2$ the smallest graph with the property in
+Theorem~\ref{thm:main} has $2^{\Theta(k)}$ vertices. Since
+$R_{\ind}(K_k;r)=R_r(k)$, the same lower bound applies to the diagonal
+numbers in Theorem~\ref{thm:ACDFM}; see~\cite{Mor26} for a survey of recent
+progress on induced and multicolour Ramsey numbers.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alo17}
+N.~Alon, Asymptotically optimal induced universal graphs,
+\emph{Geom. Funct. Anal.} \textbf{27} (2017), 1--32.
+
+\bibitem{ACDFM}
+L.~Aragão, M.~Campos, G.~Dahia, R.~Filipe and J.~Marciano,
+An exponential upper bound for induced Ramsey numbers,
+arXiv:2509.22629, 2025.
+
+\bibitem{CFS12}
+D.~Conlon, J.~Fox and B.~Sudakov, On two problems in graph Ramsey theory,
+\emph{Combinatorica} \textbf{32} (2012), 513--535.
+
+\bibitem{CFS15}
+D.~Conlon, J.~Fox and B.~Sudakov, Recent developments in graph Ramsey
+theory, in \emph{Surveys in Combinatorics 2015}, London Math. Soc. Lecture
+Note Ser. \textbf{424}, Cambridge Univ. Press, 2015, 49--118.
+
+\bibitem{Deu75}
+W.~Deuber, Generalizations of Ramsey's theorem, in \emph{Infinite and
+Finite Sets (Colloq., Keszthely, 1973)}, Colloq. Math. Soc. János Bolyai
+\textbf{10}, North-Holland, 1975, 323--332.
+
+\bibitem{Erd47}
+P.~Erdős, Some remarks on the theory of graphs,
+\emph{Bull. Amer. Math. Soc.} \textbf{53} (1947), 292--294.
+
+\bibitem{Erd75}
+P.~Erdős, Problems and results on finite and infinite graphs, in
+\emph{Recent Advances in Graph Theory (Proc. Second Czechoslovak Sympos.,
+Prague, 1974)}, Academia, Prague, 1975, 183--192.
+
+\bibitem{EHP75}
+P.~Erdős, A.~Hajnal and L.~Pósa, Strong embeddings of graphs into colored
+graphs, in \emph{Infinite and Finite Sets (Colloq., Keszthely, 1973)},
+Colloq. Math. Soc. János Bolyai \textbf{10}, North-Holland, 1975, 585--595.
+
+\bibitem{KPR98}
+Y.~Kohayakawa, H.~J.~Prömel and V.~Rödl, Induced Ramsey numbers,
+\emph{Combinatorica} \textbf{18} (1998), 373--404.
+
+\bibitem{Mor26}
+R.~Morris, Some recent results in Ramsey theory, arXiv:2601.05221, 2026.
+
+\bibitem{Rod73}
+V.~Rödl, \emph{The dimension of a graph and generalized Ramsey theorems},
+Master's thesis, Charles University, Prague, 1973.
+
+\end{thebibliography}
+
+\end{document}

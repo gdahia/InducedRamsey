@@ -6,10 +6,10 @@ project:
   description: >-
     Lean 4 formalization of the main results of "An exponential upper bound for induced Ramsey
     numbers" by Lucas Aragão, Marcelo Campos, Gabriel Dahia, Rafael Filipe and João Pedro
-    Marciano (arXiv:2509.22629). There is a constant C > 0 such that, for every r ≥ 2 and every
-    graph H on k vertices, some graph on at most r^(Crk) vertices has a monochromatic induced
-    copy of H in every colouring of its edges with r colours. For r = 2 this is the bound 2^(Ck)
-    conjectured by Erdős.
+    Marciano (arXiv:2509.22629). For every r ≥ 2 and every graph H on k vertices, some graph on
+    r^(1500rk) vertices has a monochromatic induced copy of H in every colouring of its edges
+    with r colours. For r = 2 this is the bound 2^(3000k), an exponential bound as conjectured by
+    Erdős.
   authors:
     - "Gabriel Dahia"
   license: "Apache-2.0"
@@ -30,29 +30,60 @@ sources:
       - "João Pedro Marciano"
     id: "arXiv:2509.22629"
     type: "paper"
-    location: "Theorems 1.1 and 1.2"
+    location: "Theorems 1.1 and 1.2, Sections 2 to 6 and Appendices A to C"
     relationship: "formalizes"
     note: >-
       The paper whose main results this project formalizes, posted at
-      https://arxiv.org/abs/2509.22629. See fidelity.divergences for the differences from it.
+      https://arxiv.org/abs/2509.22629. The proof of Lemma 5.1 is the light-copy argument of
+      Rajko Nenadov, in the version of the paper that acknowledges it. See fidelity.divergences
+      for the differences from the paper.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
+  - title: "Towards an optimal hypergraph container lemma"
+    authors:
+      - "Marcelo Campos"
+      - "Wojciech Samotij"
+    id: "doi:10.1007/s00493-026-00214-1"
+    type: "paper"
+    location: "Theorem A, Theorem E and Section 5.3"
+    relationship: "other"
+    note: >-
+      The paper cites Theorem A, the cover container lemma. It is taken from the
+      HypergraphContainers project, which derives it from Theorem E by the argument of
+      Section 5.3 of Campos and Samotij.
+    license: "unknown"
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
     note: >-
-      Mathlib provides edge colourings, SimpleGraph.EdgeLabeling, and induced embeddings of
-      graphs, H ↪g G.
+      Mathlib provides edge colourings, SimpleGraph.EdgeLabeling, induced embeddings of graphs,
+      H ↪g G, hypergraphs, and the FKG inequality.
+  - id: "https://github.com/gdahia/HypergraphContainers"
+    relationship: "builds-on"
+    note: >-
+      A Lake dependency, the formalization of the container lemmas of Campos and Samotij. It
+      provides independent sets, induced subhypergraphs, covers and weights of hypergraphs, the
+      p-random subset of a finite set, Harris' inequality,
+      HypergraphContainers.prob_inter_le_mul, and Theorem A of Campos and Samotij,
+      Hypergraph.exists_containers_cover_two_le.
 
 status:
   scope: >-
-    The project states Theorems 1.1 and 1.2 of the paper and derives Theorem 1.1 from Theorem
-    1.2. The proof of Theorem 1.2 is not formalized yet. Challenge.lean contains two statement
-    placeholders.
-  sorry_count: 1
+    The project proves Theorems 1.1 and 1.2 of the paper, with the constant of its proof, the
+    strengthening of Remark 2.10 to one graph for all H on k vertices, and the results of
+    Sections 2 to 6 and Appendices A to C that the proof uses, apart from the
+    warm-up Lemma 3.1. Theorem A of Campos and Samotij, which the paper cites, comes from the
+    HypergraphContainers dependency. It also proves Theorems 1.2 and 3.2 of the note "Induced
+    Ramsey graphs that are universal in one colour": for n ≥ r^(1500rk), all but a 2^(-n)
+    fraction of the graphs on n vertices have, in every colouring of their edges with r colours,
+    one colour containing a monochromatic induced copy of every graph on at most k vertices. The
+    sorry counts below refer to the library and Solution.lean; Challenge.lean contains three
+    statement placeholders.
+  sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound", "sorryAx"]
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -60,44 +91,115 @@ automation:
       models: ["Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
-        Lean 4, Mathlib and a shell. The agent set up the repository, read the arXiv source of
-        the paper, wrote the statements and checked them with the Lean compiler.
+        Lean 4, Mathlib and a shell. The agent set up the repository, read the LaTeX source of
+        the paper, wrote the statements, and split the proofs among parallel subagents that
+        checked them with the Lean compiler.
       cost:
-        wall_time: "not tracked"
+        wall_time: "one session"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: >-
-        One instruction to set up the repository as a Palomar submission in the layout of the
-        author's other repositories, with the latest stable Lean and Mathlib.
+        Instructions to set up the repository as a Palomar submission in the layout of the
+        author's other repositories, to use Mathlib's Hypergraph, and to formalize only the
+        route of the paper needed for the main result, with Nenadov's proof of Lemma 5.1.
   spend_usd: "not tracked"
   notes: >-
     Claude Code wrote the Lean code, the README and this file at the request of Gabriel Dahia.
 
 fidelity:
   divergences: >-
-    The paper bounds the induced Ramsey number, the least number of vertices of such a graph.
-    The Lean statements assert that a graph on at most r^(Crk) vertices with the property
-    exists, which avoids defining the induced Ramsey number as an infimum over a set that could
-    be empty. The vertex set of H is Fin k.
+    The paper bounds the induced Ramsey number, the least number of vertices of such a graph,
+    by r^(Crk) for some constant C. The Lean statements assert that a graph on r^(1500rk)
+    vertices with the property exists, with the constant 5C = 1500 of the proof; this avoids
+    an infimum over a set that could be empty. The vertex set of H is Fin k.
+
+    Probabilities over the random graph G(N, 1/2) are counts of graphs, and the events of
+    Section 2 are relative to a set W of vertices of G instead of the subgraph G[W]. Theorem
+    4.2 is false for the empty set L as printed and Theorem 3.7 is false for an empty
+    container; the Lean statements exclude these cases. Lemma 6.2 uses sets S with at least
+    |W| / r^33 vertices instead of δ^(2/3) |W|, and Lemma 5.3 is proved by iterating the descent
+    step of Appendix C instead of by compactness.
 
 review:
   status: "not reviewed"
   reviewers: []
   notes: >-
-    The statements have not been reviewed yet.
+    The statements and proofs have not been reviewed yet.
 
 alignment:
   namespace: "SimpleGraph"
   statements:
     - source: "Theorem 1.2"
-      lean: "SimpleGraph.exists_inducedArrows_card_le_rpow"
-      module: "InducedRamsey.UpperBound"
-      status: "stated"
-    - source: "Theorem 1.1"
-      lean: "SimpleGraph.exists_inducedArrows_two_card_le_rpow"
+      lean: "SimpleGraph.exists_inducedArrows"
       module: "InducedRamsey.UpperBound"
       status: "proved"
-      note: "Derived from Theorem 1.2."
+      note: "Restated in Challenge.lean and Solution.lean as SimpleGraph.exists_inducedArrows'."
+    - source: "Remark 2.10 (one graph for all H on k vertices)"
+      lean: "SimpleGraph.exists_forall_inducedArrows"
+      module: "InducedRamsey.UpperBound.Universal"
+      status: "proved"
+    - source: "Theorem 1.2 of the note on graphs universal in one colour"
+      lean: "SimpleGraph.card_not_inducedArrowsUniversal_mul_le"
+      module: "InducedRamsey.UpperBound.OneColour"
+      status: "proved"
+      note: >-
+        Restated in Challenge.lean and Solution.lean as
+        SimpleGraph.card_not_inducedArrowsUniversal_mul_le'.
+    - source: "Theorem 3.2 of the note on graphs universal in one colour"
+      lean: "InducedRamsey.card_exists_isBad_mul_le"
+      module: "InducedRamsey.UpperBound.OneColour"
+      status: "proved"
+    - source: "Remark 2.10 (almost every graph)"
+      lean: "SimpleGraph.card_exists_not_inducedArrows_mul_le"
+      module: "InducedRamsey.UpperBound.Universal"
+      status: "proved"
+    - source: "Theorem 1.1"
+      lean: "SimpleGraph.exists_inducedArrows_two"
+      module: "InducedRamsey.UpperBound"
+      status: "proved"
+      note: >-
+        Derived from Theorem 1.2. Restated in Challenge.lean and Solution.lean as
+        SimpleGraph.exists_inducedArrows_two'.
+    - source: "Lemma 2.6 (the key lemma)"
+      lean: "InducedRamsey.card_isBad_isInductive_le"
+      module: "InducedRamsey.KeyLemma"
+      status: "proved"
+    - source: "Lemma 5.1 (the extension lemma)"
+      lean: "InducedRamsey.card_not_isJanson_extension_le"
+      module: "InducedRamsey.Extension"
+      status: "proved"
+    - source: "Theorem 4.1"
+      lean: "Hypergraph.exists_containers_not_isJanson_of_le"
+      module: "InducedRamsey.Containers.NonJanson"
+      status: "proved"
+    - source: "Theorem 4.4"
+      lean: "Hypergraph.exists_containers_fingerprints_not_isJanson"
+      module: "InducedRamsey.Containers.NonJanson"
+      status: "proved"
+    - source: "Theorem 4.2"
+      lean: "Hypergraph.exists_fingerprints_covers"
+      module: "InducedRamsey.Containers.Hardcover"
+      status: "proved"
+    - source: "Theorem 3.7"
+      lean: "Hypergraph.exists_containers_not_isJanson"
+      module: "InducedRamsey.Containers.Cover"
+      status: "proved"
+    - source: "Theorem A of Campos and Samotij"
+      lean: "Hypergraph.exists_containers_cover_two_le"
+      module: "HypergraphContainers.CoverFromInterpolating"
+      status: "proved"
+      note: "From the HypergraphContainers dependency."
+    - source: "Lemma 5.3"
+      lean: "Hypergraph.exists_isJanson_witness_sum_sq_weightedDegree_le"
+      module: "InducedRamsey.Hypergraph.DegreeControl"
+      status: "proved"
+    - source: "Lemma 3.5"
+      lean: "Hypergraph.IsJanson.of_image_fst"
+      module: "InducedRamsey.Hypergraph.Projection"
+      status: "proved"
+    - source: "Definition 2.2 (Janson hypergraphs)"
+      lean: "Hypergraph.IsJanson"
+      module: "InducedRamsey.Hypergraph.Janson"
     - source: "The relation G →ind H, for r colours"
       lean: "SimpleGraph.InducedArrows"
       module: "InducedRamsey.InducedArrows"
