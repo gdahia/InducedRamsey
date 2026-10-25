@@ -1,7 +1,7 @@
 name = "InducedRamsey"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["InducedRamsey", "Challenge", "Solution"]
+defaultTargets = ["InducedRamsey", "Solution"]
 lintDriver = "batteries/runLinter"
 lintDriverArgs = ["InducedRamsey"]
 
@@ -22,16 +22,16 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.35.0"
 
-# The full proof development; `Solution.lean` imports it.
+# The proof development; `Solution.lean` imports it.
 [[lean_lib]]
 name = "InducedRamsey"
 
-# The small statement-only surface a reader audits.
+# The statement-only surface a reader audits.
 [[lean_lib]]
 name = "Challenge"
-roots = ["Challenge"]
+roots = ["InducedRamseyPalomar.Challenge"]
 
 # Proves the declarations stated in `Challenge.lean`; Comparator checks the two agree.
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["InducedRamseyPalomar.Solution"]

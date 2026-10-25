@@ -1,12 +1,18 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "InducedRamseyPalomar.Challenge",
+  "solution_module": "InducedRamseyPalomar.Solution",
   "theorem_names": [
     "SimpleGraph.exists_inducedArrows'",
     "SimpleGraph.exists_inducedArrows_two'",
-    "SimpleGraph.card_not_inducedArrowsUniversal_mul_le'"
+    "SimpleGraph.card_exists_not_inducedArrows_mul_le'",
+    "SimpleGraph.exists_forall_inducedArrows'",
+    "SimpleGraph.card_not_inducedArrowsUniversal_mul_le'",
+    "SimpleGraph.exists_inducedArrowsUniversal'"
   ],
-  "definition_names": [],
+  "definition_names": [
+    "SimpleGraph.InducedArrows",
+    "SimpleGraph.InducedArrowsUniversal"
+  ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }
