@@ -115,7 +115,7 @@ scope, and the use of AI coding agents.
 as `exists_inducedArrows'`, `exists_inducedArrows_two'`,
 `card_exists_not_inducedArrows_mul_le'`, `exists_forall_inducedArrows'`,
 `card_not_inducedArrowsUniversal_mul_le'` and `exists_inducedArrowsUniversal'` with `sorry`.
-`comparator.json` names these six theorems and the two definitions,
+`comparator.json` names these six theorems,
 `InducedRamseyPalomar.Challenge` and `InducedRamseyPalomar.Solution` as the modules to compare,
 and `propext`, `Classical.choice` and `Quot.sound` as the permitted axioms. The two modules sit
 in `InducedRamseyPalomar/` rather than at the root, so that they do not clash with the

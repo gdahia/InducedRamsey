@@ -9,10 +9,7 @@
     "SimpleGraph.card_not_inducedArrowsUniversal_mul_le'",
     "SimpleGraph.exists_inducedArrowsUniversal'"
   ],
-  "definition_names": [
-    "SimpleGraph.InducedArrows",
-    "SimpleGraph.InducedArrowsUniversal"
-  ],
+  "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }
