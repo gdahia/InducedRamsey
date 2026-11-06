@@ -19,9 +19,9 @@ Edge colorings are Mathlib's `SimpleGraph.EdgeLabeling`, induced copies are Math
 **Theorem 1** (`SimpleGraph.exists_inducedArrows`). Let $r \ge 2$ and let $H$ be a graph on $k$
 vertices. Then some graph $G$ on $r^{1500 r k}$ vertices satisfies
 
-$$G \xrightarrow{\mathrm{ind}}_r H$$
+$$G \xrightarrow{\mathrm{ind}}\_r H$$
 
-where $G \xrightarrow{\mathrm{ind}}_r H$ (`G →ind[Fin r] H`, `SimpleGraph.InducedArrows`) means
+where $G \xrightarrow{\mathrm{ind}}\_r H$ (`G →ind[Fin r] H`, `SimpleGraph.InducedArrows`) means
 that every coloring of the edges of $G$ with $r$ colors has a monochromatic induced copy of $H$.
 
 This is Theorem 1.2 of the paper, with the constant $5C = 1500$ of its proof.
@@ -29,7 +29,7 @@ This is Theorem 1.2 of the paper, with the constant $5C = 1500$ of its proof.
 **Theorem 2** (`SimpleGraph.exists_inducedArrows_two`). Let $H$ be a graph on $k$ vertices. Then
 some graph $G$ on $2^{3000 k}$ vertices satisfies
 
-$$G \xrightarrow{\mathrm{ind}}_2 H.$$
+$$G \xrightarrow{\mathrm{ind}}\_2 H.$$
 
 This is Theorem 1.1 of the paper, the exponential bound conjectured by Erdős. It is the case
 $r = 2$ of Theorem 1.
@@ -37,31 +37,35 @@ $r = 2$ of Theorem 1.
 **Theorem 3** (`SimpleGraph.card_exists_not_inducedArrows_mul_le`). Let $r \ge 2$, let $k \ge 0$
 and let $N = r^{1500 r k}$. Then
 
-$$\bigl|\{G : G \not\xrightarrow{\mathrm{ind}}_r H \text{ for some graph } H \text{ on } k \text{ vertices}\}\bigr| \cdot 2^N \le 2^{\binom N2}$$
+$$\left\lvert \lbrace G : G \not\xrightarrow{\mathrm{ind}}\_r H
+\text{ for some graph } H \text{ on } k \text{ vertices}\rbrace\right\rvert \cdot 2^N \le
+2^{\binom N2}$$
 
-where $G$ ranges over the graphs on the vertex set $\{0, \dots, N - 1\}$.
+where $G$ ranges over the graphs on the vertex set $\lbrace0, \dots, N - 1\rbrace$.
 
 **Theorem 4** (`SimpleGraph.exists_forall_inducedArrows`). Under the hypotheses of Theorem 3, some
 graph $G$ on $N$ vertices satisfies
 
-$$G \xrightarrow{\mathrm{ind}}_r H \quad \text{for every graph } H \text{ on } k \text{ vertices.}$$
+$$G \xrightarrow{\mathrm{ind}}\_r H \quad
+\text{for every graph } H \text{ on } k \text{ vertices.}$$
 
 Theorems 3 and 4 are Remark 2.10 of the paper.
 
 **Theorem 5** (`SimpleGraph.card_not_inducedArrowsUniversal_mul_le`). Let $r \ge 2$, let $k \ge 0$
 and let $n \ge r^{1500 r k}$. Then
 
-$$\bigl|\{G : G \notin \mathcal{U}_{k, r}\}\bigr| \cdot 2^n \le 2^{\binom n2}$$
+$$\left\lvert \lbrace G : G \notin \mathcal{U}\_{k, r}\rbrace\right\rvert \cdot 2^n \le
+2^{\binom n2}$$
 
-where $G$ ranges over the graphs on the vertex set $\{0, \dots, n - 1\}$, and $\mathcal{U}_{k, r}$
-is the set of graphs $G$ (`G.InducedArrowsUniversal k (Fin r)`) such that every coloring of the
-edges of $G$ with $r$ colors has a color $i$ for which every graph on at most $k$ vertices has an
-induced copy in $G$ that is monochromatic in color $i$.
+where $G$ ranges over the graphs on the vertex set $\lbrace0, \dots, n - 1\rbrace$, and
+$\mathcal{U}\_{k, r}$ is the set of graphs $G$ (`G.InducedArrowsUniversal k (Fin r)`) such that
+every coloring of the edges of $G$ with $r$ colors has a color $i$ for which every graph on at most
+$k$ vertices has an induced copy in $G$ that is monochromatic in color $i$.
 
 This is Theorem 1.2 of the note: the color of the copy can be chosen independently of the graph.
 
 **Theorem 6** (`SimpleGraph.exists_inducedArrowsUniversal`). Let $r \ge 2$ and $k \ge 0$. Then
-some graph on $r^{1500 r k}$ vertices lies in $\mathcal{U}_{k, r}$.
+some graph on $r^{1500 r k}$ vertices lies in $\mathcal{U}\_{k, r}$.
 
 [Solution.lean](InducedRamseyPalomar/Solution.lean) proves each statement of
 [Challenge.lean](InducedRamseyPalomar/Challenge.lean), which uses the library names with a prime,
