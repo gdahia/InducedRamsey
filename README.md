@@ -93,6 +93,7 @@ by the corresponding library theorem.
 | `Hypergraph/Janson.lean` | Janson hypergraphs (Definition 2.2, Observations 2.3 to 2.5) |
 | `Hypergraph/Projection.lean` | Lemma 3.5 |
 | `Hypergraph/DegreeControl.lean` | Lemma 5.3 |
+| `Containers/Probability.lean` | The probabilities of the `p`-random subset and Harris' inequality |
 | `Containers/Cover.lean` | Theorem 3.7 |
 | `Containers/Hardcover.lean` | Theorem 4.2 |
 | `Containers/NonJanson.lean` | Theorems 4.1 and 4.4 |
@@ -104,9 +105,6 @@ by the corresponding library theorem.
 | `UpperBound.lean` | Theorems 1 and 2 |
 | `UpperBound/Universal.lean` | Theorems 3 and 4 |
 | `UpperBound/OneColour.lean` | Theorems 5 and 6, and Theorem 3.2 of the note |
-
-Independent sets, induced subhypergraphs, covers, weights and the probabilities of the random
-subsets in Section 4, including Harris' inequality, come from HypergraphContainers.
 
 [formalization.yaml](formalization.yaml) records the sources, the differences from them, the
 scope, and the use of AI coding agents.

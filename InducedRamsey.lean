@@ -3,6 +3,7 @@ module
 public import InducedRamsey.Containers.Cover
 public import InducedRamsey.Containers.Hardcover
 public import InducedRamsey.Containers.NonJanson
+public import InducedRamsey.Containers.Probability
 public import InducedRamsey.Extension
 public import InducedRamsey.Extension.Copies
 public import InducedRamsey.Extension.Counting

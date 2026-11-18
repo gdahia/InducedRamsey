@@ -82,10 +82,14 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       A Lake dependency, the formalization of the container lemmas of Campos and Samotij. It
-      provides independent sets, induced subhypergraphs, covers and weights of hypergraphs, the
-      p-random subset of a finite set, Harris' inequality,
-      HypergraphContainers.prob_inter_le_mul, and Theorem A of Campos and Samotij,
+      provides Theorem A of Campos and Samotij, the cover container lemma,
       Hypergraph.exists_containers_cover_two_le.
+  - id: "https://github.com/gdahia/ExpectationThresholds"
+    relationship: "builds-on"
+    note: >-
+      A Lake dependency through HypergraphContainers, the formalization of the Kahn–Kalai
+      conjecture by the same maintainer. Its hypergraph library provides independent sets,
+      induced subhypergraphs, covers and weights of hypergraphs.
 
 status:
   scope: >-

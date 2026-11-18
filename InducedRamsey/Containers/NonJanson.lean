@@ -519,8 +519,8 @@ lemma sq_mass_le_of_mass_le_two_mul_off (hV : V(H).Finite) (hH : H.IsUniform s) 
     (hp₀ : 0 < p) (hpq : 2 * p ≤ q) (hqa : q ≤ a) (ha : a < 1) (hR₀ : 0 < R) (hη₀ : 0 < η)
     (hη : η ≤ (1 - a) ^ (2 * s) / 4) {T : Set α} {C : Hypergraph α}
     (hC : ∀ L ⊆ V(H), L.Nonempty → L ∉ E(C) →
-      ((1 - a) * q) ^ L.ncard * ((H.jansonSets (p / (q - p)) (η * R)).link T).indepProb q ∅ <
-        ((H.jansonSets (p / (q - p)) (η * R)).link T).indepProb q L)
+      ((1 - a) * q) ^ L.ncard * ((H.jansonSets (p / (q - p)) (η * R)).weakLink T).indepProb q ∅ <
+        ((H.jansonSets (p / (q - p)) (η * R)).weakLink T).indepProb q L)
     {X : Set α} (hXV : X ⊆ V(H)) {ν : Set α → ℝ} (hν : 0 ≤ ν)
     (hmass : (H.induce X).mass ν ≤ 2 * (H.induce X).mass
       (fun e ↦ if e ∈ E(H.induce X) ∧ e ∉ E(upsetUniform C V(H) s) then ν e else 0)) :
@@ -533,13 +533,13 @@ lemma sq_mass_le_of_mass_le_two_mul_off (hV : V(H).Finite) (hH : H.IsUniform s) 
     by_contra h
     simp [μ, h] at he
   have hP : ∀ e, μ e ≠ 0 →
-      ((1 - a) * q) ^ s * (J.link T).indepProb q ∅ < (J.link T).indepProb q e := by
+      ((1 - a) * q) ^ s * (J.weakLink T).indepProb q ∅ < (J.weakLink T).indepProb q e := by
     intro e he
     obtain ⟨heK, heC'⟩ := hμK e he
     rw [← hH e heK.1]
     refine hC e (heK.2.trans hXV) (Set.nonempty_of_ncard_ne_zero (by rw [hH e heK.1]; grind))
       fun heC ↦ heC' ⟨heK.2.trans hXV, hH e heK.1, e, heC, subset_rfl⟩
-  have hkey := sq_mass_le_of_indepProb (𝒥 := J.link T) hV hH hXV rfl hp₀ hpq hqa ha
+  have hkey := sq_mass_le_of_indepProb (𝒥 := J.weakLink T) hV hH hXV rfl hp₀ hpq hqa ha
     (mul_pos hη₀ hR₀) (fun I hI hJan ↦ hI.of_link.2 I ⟨hI.1, hJan⟩ subset_rfl) hμ
     (fun e he ↦ (hμK e he).1) hP
   have hlam := lambda_mono (H := K) (hV.subset hXV) hp₀ hμ fun e ↦ by
@@ -568,8 +568,8 @@ lemma not_isJanson_induce_of_cover (hV : V(H).Finite) (hH : H.IsUniform s) (hs :
     (hR : p * V(H).ncard / 2 ^ 6 ≤ R) (hR₀ : 0 < R) (hη₀ : 0 < η)
     (hη : η ≤ (1 - a) ^ (2 * s) / 4) {T : Set α} {C : Hypergraph α}
     (hC : ∀ L ⊆ V(H), L.Nonempty → L ∉ E(C) →
-      ((1 - a) * q) ^ L.ncard * ((H.jansonSets (p / (q - p)) (η * R)).link T).indepProb q ∅ <
-        ((H.jansonSets (p / (q - p)) (η * R)).link T).indepProb q L)
+      ((1 - a) * q) ^ L.ncard * ((H.jansonSets (p / (q - p)) (η * R)).weakLink T).indepProb q ∅ <
+        ((H.jansonSets (p / (q - p)) (η * R)).weakLink T).indepProb q L)
     {X : Set α} (hXV : X ⊆ V(H))
     (hX : X.Nonempty →
       ¬ ((upsetUniform C V(H) s).induce X).IsJanson p (1 / 2 ^ 8 * p * X.ncard)) :
@@ -612,7 +612,7 @@ theorem exists_containers_fingerprints_not_isJanson (hV : V(H).Finite) (hH : H.I
   choose! C hCprob hCind using fun T hT ↦
     let ⟨_, C, _, _, hprob, hind⟩ := h𝒯 T hT
     (⟨C, hprob, hind⟩ : ∃ C : Hypergraph α, (∀ L ⊆ V(H), L.Nonempty → L ∉ E(C) →
-      ((1 - a) * q) ^ L.ncard * (J.link T).indepProb q ∅ < (J.link T).indepProb q L) ∧
+      ((1 - a) * q) ^ L.ncard * (J.weakLink T).indepProb q ∅ < (J.weakLink T).indepProb q L) ∧
       ∀ I, J.IsIndep I → φ I = T → C.IsIndep I)
   choose 𝒮 g' f' hg' h𝒮 using fun T ↦ exists_containers_not_isJanson
     (H := upsetUniform (C T) V(H) s) (ζ := 1 / 2 ^ 8) hV (fun e he ↦ he.2.1) (by norm_num)

@@ -43,7 +43,8 @@ lemma IsJanson.image_of_injOn (h : H.IsJanson p R) (hf : Set.InjOn f V(H)) :
         exact ⟨e, ⟨he, (hf.image_subset_image_iff hL he.subset_vertexSet).1 hLe⟩, rfl⟩
       · rintro ⟨e, ⟨he, hLe⟩, rfl⟩
         exact ⟨⟨e, he, rfl⟩, Set.image_mono hLe⟩
-    rw [weightedDegree, this, finsum_mem_image (hinj.mono fun e he ↦ he.1.subset_vertexSet),
+    rw [weightedDegree, this,
+      finsum_mem_image (hinj.mono (s₁ := {e ∈ E(H) | L ⊆ e}) fun e he ↦ he.1.subset_vertexSet),
       weightedDegree]
     exact finsum_mem_congr rfl fun e he ↦ hν' e he.1.subset_vertexSet
   refine .inr ⟨ν', fun e ↦ hν _, ?_⟩
@@ -63,7 +64,8 @@ lemma IsJanson.image_of_injOn (h : H.IsJanson p R) (hf : Set.InjOn f V(H)) :
         · rw [Set.image_preimage_inter, Set.inter_eq_left.2 hL']
       · rintro ⟨L, ⟨hL, h2⟩, rfl⟩
         exact ⟨Set.image_mono hL, by rwa [(hf.mono hL).ncard_image]⟩
-    rw [lambda, this, finsum_mem_image (hinj.mono fun L hL ↦ hL.1), lambda]
+    rw [lambda, this,
+      finsum_mem_image (hinj.mono (s₁ := {L | L ⊆ V(H) ∧ 2 ≤ L.ncard}) fun L hL ↦ hL.1), lambda]
     refine finsum_mem_congr rfl ?_
     rintro L ⟨hL, -⟩
     rw [hdeg L hL, (hf.mono hL).ncard_image]

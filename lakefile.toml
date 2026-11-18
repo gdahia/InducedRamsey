@@ -15,13 +15,13 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "HypergraphContainers"
 git = "https://github.com/gdahia/HypergraphContainers"
-rev = "7245c8b3c1667991172d07b1833614977e1000e3"
+rev = "4490c0eb94dd47afa71471b49fff820d4ea4ac13"
 
 # Keep Mathlib last so that its pin takes precedence.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.35.0"
+rev = "v4.36.0"
 
 # The proof development; `Solution.lean` imports it.
 [[lean_lib]]

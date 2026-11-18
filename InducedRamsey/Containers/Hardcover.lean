@@ -6,7 +6,7 @@ Authors: Gabriel Dahia
 module
 
 public import InducedRamsey.Hypergraph.Basic
-public import HypergraphContainers.Probability
+public import InducedRamsey.Containers.Probability
 
 /-!
 # Fingerprints with covers of large conditional probability
@@ -21,8 +21,8 @@ vertices and a cover `C_T` of `H` such that `I` is independent in `C_T` and ever
 `ℙ(L ⊆ V_q | V_q ∈ ℐ(∂_T H)) > (1 - a) ^ |L| q ^ |L|`.
 
 The fingerprint of `I` is a largest `T ⊆ I` with `ℙ(T ⊆ V_q | V_q ∈ ℐ(H)) ≤ ((1 - a) q) ^ |T|`.
-The probabilities are computed through `HypergraphContainers.prob`, from the formalization of
-Campos and Samotij, *Towards an optimal hypergraph container lemma*: `indepProb_eq_prob` expresses
+The probabilities are computed through `HypergraphContainers.prob` of
+`InducedRamsey.Containers.Probability`: `indepProb_eq_prob` expresses
 `Hypergraph.indepProb` as a finite sum, from which we derive the identity
 `ℙ(L ⊆ V_q ∈ ℐ(H)) = q ^ |L| ℙ(V_q ∈ ℐ(∂_L H))` (`indepProb_eq_pow_mul`) and Harris' inequality
 `ℙ(L ⊆ V_q ∈ ℐ(H)) ≤ q ^ |L| ℙ(V_q ∈ ℐ(H))` (`indepProb_le_pow_mul`).
@@ -45,7 +45,8 @@ lemma indepProb_eq_sum {U : Set α} (hU : U.Finite) (hGU : V(G) = U) (q : ℝ) (
     G.indepProb q L = ∑ J ∈ hU.finite_subsets.toFinset with G.IsIndep J,
       if L ⊆ J then q ^ J.ncard * (1 - q) ^ (U \ J).ncard else 0 := by
   subst hGU
-  rw [indepProb, finsum_mem_eq_finite_toFinset_sum _ (hU.finite_subsets.subset fun J hJ ↦ hJ.1.1),
+  rw [indepProb, finsum_mem_eq_finite_toFinset_sum _
+      (hU.finite_subsets.subset (t := {J | G.IsIndep J ∧ L ⊆ J}) fun J hJ ↦ hJ.1.1),
     ← sum_filter, filter_filter]
   congr 1
   ext J
@@ -95,8 +96,8 @@ lemma exists_finset_repr (hV : V(G).Finite) :
 non-strict link `∂_L H`. -/
 lemma mem_edgeSet_link_iff [DecidableEq α] {𝓖 : Finset (Finset α)}
     (hE : ∀ e, e ∈ E(H) ↔ ∃ E ∈ 𝓖, (E : Set α) = e) (Lf : Finset α) (e : Set α) :
-    e ∈ E(H.link Lf) ↔ ∃ E ∈ sdiffEdges Lf 𝓖, (E : Set α) = e := by
-  rw [link_edgeSet]
+    e ∈ E(H.weakLink Lf) ↔ ∃ E ∈ sdiffEdges Lf 𝓖, (E : Set α) = e := by
+  rw [weakLink_edgeSet]
   constructor
   · rintro ⟨e', he', rfl⟩
     obtain ⟨E, hE, rfl⟩ := (hE e').1 he'
@@ -106,17 +107,17 @@ lemma mem_edgeSet_link_iff [DecidableEq α] {𝓖 : Finset (Finset α)}
     exact ⟨E, (hE E).2 ⟨E, hE𝓖, rfl⟩, (coe_sdiff ..).symm⟩
 
 /-- The non-strict link of a non-strict link is a non-strict link. -/
-lemma link_link (H : Hypergraph α) (T L : Set α) : (H.link T).link L = H.link (T ∪ L) :=
-  Hypergraph.ext rfl (by simp only [link_edgeSet, Set.image_image, sdiff_sdiff_left]; rfl)
+lemma link_link (H : Hypergraph α) (T L : Set α) : (H.weakLink T).weakLink L = H.weakLink (T ∪ L) :=
+  Hypergraph.ext rfl (by simp only [weakLink_edgeSet, Set.image_image, sdiff_sdiff_left])
 
 /-- `ℙ(L ⊆ V_q ∈ ℐ(H)) = q ^ |L| ℙ(V_q ∈ ℐ(∂_L H))`. -/
 lemma indepProb_eq_pow_mul (hV : V(H).Finite) (hL : L ⊆ V(H)) (q : ℝ) :
-    H.indepProb q L = q ^ L.ncard * (H.link L).indepProb q ∅ := by
+    H.indepProb q L = q ^ L.ncard * (H.weakLink L).indepProb q ∅ := by
   classical
   obtain ⟨Vf, 𝓗, hVf, hE⟩ := exists_finset_repr hV
   obtain ⟨Lf, rfl⟩ := (hV.subset hL).exists_finset_coe
   rw [indepProb_eq_prob hVf hE, ← coe_empty,
-    indepProb_eq_prob (G := H.link Lf) hVf (mem_edgeSet_link_iff hE Lf),
+    indepProb_eq_prob (G := H.weakLink Lf) hVf (mem_edgeSet_link_iff hE Lf),
     prob_indep_sdiffEdges (by rw [← coe_subset, hVf]; exact hL),
     filter_true_of_mem fun _ _ ↦ empty_subset _, Set.ncard_coe_finset]
 
@@ -133,8 +134,8 @@ lemma indepProb_le_one (hV : V(G).Finite) (hq₀ : 0 ≤ q) (hq₁ : q ≤ 1) (L
   · obtain ⟨Lf, rfl⟩ := (hV.subset hL).exists_finset_coe
     rw [indepProb_eq_prob hVf hE, ← prob_powerset q Vf]
     exact prob_mono hq₀ hq₁ ((filter_subset _ _).trans indep_subset_powerset)
-  · rw [indepProb, finsum_mem_eq_zero_of_forall_eq_zero fun J hJ ↦
-      absurd (hJ.2.trans hJ.1.1) hL]
+  · rw [indepProb, finsum_mem_eq_zero_of_forall_eq_zero (s := {J | G.IsIndep J ∧ L ⊆ J})
+      fun J hJ ↦ absurd (hJ.2.trans hJ.1.1) hL]
     exact zero_le_one
 
 /-- The term of `J = T` bounds `ℙ(L ⊆ V_q ∈ ℐ(G))` from below when `L ⊆ T` and `T` is
@@ -154,12 +155,13 @@ lemma indepProb_eq_zero {f : Set α} (hf : f ∈ E(G)) (hfL : f ⊆ L) : G.indep
 /-- If `T` is independent in `H`, the random subset is independent in `∂_T H` with positive
 probability. -/
 lemma indepProb_link_empty_pos (hV : V(H).Finite) (hq₀ : 0 ≤ q) (hq₁ : q < 1) (hT : H.IsIndep T) :
-    0 < (H.link T).indepProb q ∅ := by
-  have hind : (H.link T).IsIndep ∅ := by
+    0 < (H.weakLink T).indepProb q ∅ := by
+  have hind : (H.weakLink T).IsIndep ∅ := by
     refine ⟨Set.empty_subset _, ?_⟩
     rintro _ ⟨e, he, rfl⟩ hsub
     exact hT.2 e he (Set.sdiff_subset_iff.1 hsub |>.trans (Set.union_empty T).subset)
-  refine lt_of_lt_of_le ?_ (pow_mul_pow_le_indepProb (G := H.link T) hV hq₀ hq₁.le hind subset_rfl)
+  refine lt_of_lt_of_le ?_
+    (pow_mul_pow_le_indepProb (G := H.weakLink T) hV hq₀ hq₁.le hind subset_rfl)
   simpa using pow_pos (sub_pos.2 hq₁) _
 
 /-- **Harris' inequality** for `indepProb`: `ℙ(L ⊆ V_q ∈ ℐ(G)) ≤ q ^ |L| ℙ(V_q ∈ ℐ(G))`, that is,
@@ -192,8 +194,8 @@ lemma indepProb_le_pow_mul (hV : V(G).Finite) (hL : L ⊆ V(G)) (hq₀ : 0 ≤ q
 /-- Conditioning on `V_q ∈ ℐ(∂_T H)`, the sets `L ⊆ T` behave as in the unconditioned random
 subset: `ℙ(L ⊆ V_q ∈ ℐ(∂_T H)) = q ^ |L| ℙ(V_q ∈ ℐ(∂_T H))`. -/
 lemma indepProb_link_of_subset (hV : V(H).Finite) (hLT : L ⊆ T) (hTV : T ⊆ V(H)) (q : ℝ) :
-    (H.link T).indepProb q L = q ^ L.ncard * (H.link T).indepProb q ∅ := by
-  rw [indepProb_eq_pow_mul (H := H.link T) hV (hLT.trans hTV), link_link,
+    (H.weakLink T).indepProb q L = q ^ L.ncard * (H.weakLink T).indepProb q ∅ := by
+  rw [indepProb_eq_pow_mul (H := H.weakLink T) hV (hLT.trans hTV), link_link,
     Set.union_eq_left.2 hLT]
 
 /-! ### Theorem 4.2 -/
@@ -208,7 +210,7 @@ theorem exists_fingerprints_covers (hV : V(H).Finite) (hq : 0 < q) (hqa : q ≤ 
       ∀ T ∈ 𝒯, T.ncard ≤ q * V(H).ncard / a ∧
         ∃ C : Hypergraph α, V(C) = V(H) ∧ C.Covers H ∧
           (∀ L ⊆ V(H), L.Nonempty → L ∉ E(C) →
-            ((1 - a) * q) ^ L.ncard * (H.link T).indepProb q ∅ < (H.link T).indepProb q L) ∧
+            ((1 - a) * q) ^ L.ncard * (H.weakLink T).indepProb q ∅ < (H.weakLink T).indepProb q L) ∧
           ∀ I, H.IsIndep I → φ I = T → C.IsIndep I := by
   have ha₀ : 0 < a := hq.trans_le hqa
   have hq₁ : q < 1 := hqa.trans_lt ha
@@ -231,7 +233,8 @@ theorem exists_fingerprints_covers (hV : V(H).Finite) (hq : 0 < q) (hqa : q ≤ 
   have hZ := indepProb_link_empty_pos hV hq.le hq₁ hTind
   have hZH := indepProb_nonneg hq.le hq₁.le H ∅
   refine ⟨?_, ⟨V(H), {L | L ⊆ V(H) ∧ L.Nonempty ∧
-      (H.link (φ I₀)).indepProb q L ≤ ((1 - a) * q) ^ L.ncard * (H.link (φ I₀)).indepProb q ∅},
+      (H.weakLink (φ I₀)).indepProb q L ≤
+        ((1 - a) * q) ^ L.ncard * (H.weakLink (φ I₀)).indepProb q ∅},
       fun _ hL ↦ hL.1⟩, rfl, ?_, ?_, ?_⟩
   · have hlow := pow_mul_pow_le_indepProb hV hq.le hq₁.le hTind subset_rfl
     have hpow : (1 - q) ^ (V(H) \ φ I₀).ncard ≤ (1 - a) ^ (φ I₀).ncard := by
@@ -247,7 +250,7 @@ theorem exists_fingerprints_covers (hV : V(H).Finite) (hq : 0 < q) (hqa : q ≤ 
   · intro e he
     refine ⟨e, ⟨he.subset_vertexSet, Set.nonempty_iff_ne_empty.2 fun he₀ ↦
       hI₀.2 e he (he₀ ▸ Set.empty_subset _), ?_⟩, subset_rfl⟩
-    rw [indepProb_eq_zero (⟨e, he, rfl⟩ : e \ φ I₀ ∈ E(H.link (φ I₀))) Set.sdiff_subset]
+    rw [indepProb_eq_zero (⟨e, he, rfl⟩ : e \ φ I₀ ∈ E(H.weakLink (φ I₀))) Set.sdiff_subset]
     exact mul_nonneg (pow_nonneg (mul_nonneg ha₁ hq.le) _) hZ.le
   · intro L hL hne hLC
     exact lt_of_not_ge fun h ↦ hLC ⟨hL, hne, h⟩
@@ -257,18 +260,18 @@ theorem exists_fingerprints_covers (hV : V(H).Finite) (hq : 0 < q) (hqa : q ≤ 
     have hTI : φ I₀ ⊆ I := hIT ▸ hφI I hI
     by_cases hLT : L ⊆ φ I₀
     · rw [indepProb_link_of_subset hV hLT hTV, mul_pow, mul_assoc] at hLC
-      have hpos : 0 < q ^ L.ncard * (H.link (φ I₀)).indepProb q ∅ := mul_pos (pow_pos hq _) hZ
+      have hpos : 0 < q ^ L.ncard * (H.weakLink (φ I₀)).indepProb q ∅ := mul_pos (pow_pos hq _) hZ
       have hlt : (1 - a) ^ L.ncard < 1 :=
         pow_lt_one₀ ha₁ (by linarith) ((Set.ncard_pos (hV.subset hLV)).2 hne).ne'
       linarith [mul_lt_of_lt_one_left hpos hlt]
     · have hTLV : φ I₀ ∪ L ⊆ V(H) := Set.union_subset hTV hLV
-      have hY := indepProb_nonneg hq.le hq₁.le (H.link (φ I₀ ∪ L)) ∅
-      have hYZ : (H.link (φ I₀ ∪ L)).indepProb q ∅ ≤
-          (1 - a) ^ L.ncard * (H.link (φ I₀)).indepProb q ∅ := by
-        rw [indepProb_eq_pow_mul (H := H.link (φ I₀)) hV hLV, link_link, mul_pow,
+      have hY := indepProb_nonneg hq.le hq₁.le (H.weakLink (φ I₀ ∪ L)) ∅
+      have hYZ : (H.weakLink (φ I₀ ∪ L)).indepProb q ∅ ≤
+          (1 - a) ^ L.ncard * (H.weakLink (φ I₀)).indepProb q ∅ := by
+        rw [indepProb_eq_pow_mul (H := H.weakLink (φ I₀)) hV hLV, link_link, mul_pow,
           mul_assoc] at hLC
         exact le_of_mul_le_mul_left (by linarith) (pow_pos hq _)
-      have hZZ : (H.link (φ I₀)).indepProb q ∅ ≤ (1 - a) ^ (φ I₀).ncard * H.indepProb q ∅ := by
+      have hZZ : (H.weakLink (φ I₀)).indepProb q ∅ ≤ (1 - a) ^ (φ I₀).ncard * H.indepProb q ∅ := by
         have := hIT ▸ hφ I hI
         rw [indepProb_eq_pow_mul hV hTV, mul_pow, mul_assoc] at this
         exact le_of_mul_le_mul_left (by linarith) (pow_pos hq _)
@@ -276,7 +279,7 @@ theorem exists_fingerprints_covers (hV : V(H).Finite) (hq : 0 < q) (hqa : q ≤ 
           ((1 - a) * q) ^ (φ I₀ ∪ L).ncard * H.indepProb q ∅ := by
         rw [indepProb_eq_pow_mul hV hTLV, mul_pow, mul_comm ((1 - a) ^ _), mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hq.le _)
-        calc (H.link (φ I₀ ∪ L)).indepProb q ∅
+        calc (H.weakLink (φ I₀ ∪ L)).indepProb q ∅
             ≤ (1 - a) ^ L.ncard * ((1 - a) ^ (φ I₀).ncard * H.indepProb q ∅) :=
               hYZ.trans (mul_le_mul_of_nonneg_left hZZ (pow_nonneg ha₁ _))
           _ = (1 - a) ^ ((φ I₀).ncard + L.ncard) * H.indepProb q ∅ := by ring
