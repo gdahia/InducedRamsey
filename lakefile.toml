@@ -1,4 +1,5 @@
 name = "InducedRamsey"
+enableArtifactCache = true
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["InducedRamsey", "Solution"]
