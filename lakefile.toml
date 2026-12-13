@@ -1,5 +1,4 @@
 name = "InducedRamsey"
-enableArtifactCache = true
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["InducedRamsey", "Solution"]
@@ -15,7 +14,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "HypergraphContainers"
 git = "https://github.com/gdahia/HypergraphContainers"
-rev = "4490c0eb94dd47afa71471b49fff820d4ea4ac13"
+rev = "979825f7a32bbda1f93d486a787abcfc6ccbe0f7"
 
 # Keep Mathlib last so that its pin takes precedence.
 [[require]]

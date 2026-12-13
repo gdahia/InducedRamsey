@@ -83,13 +83,9 @@ related_formalizations:
     note: >-
       A Lake dependency, the formalization of the container lemmas of Campos and Samotij. It
       provides Theorem A of Campos and Samotij, the cover container lemma,
-      Hypergraph.exists_containers_cover_two_le.
-  - id: "https://github.com/gdahia/ExpectationThresholds"
-    relationship: "builds-on"
-    note: >-
-      A Lake dependency through HypergraphContainers, the formalization of the Kahn–Kalai
-      conjecture by the same maintainer. Its hypergraph library provides independent sets,
-      induced subhypergraphs, covers and weights of hypergraphs.
+      Hypergraph.exists_containers_cover_two_le, which it derives from their Theorem E. Its
+      hypergraph library provides independent sets, induced subhypergraphs, covers and weights
+      of hypergraphs.
 
 status:
   scope: >-
@@ -125,14 +121,17 @@ automation:
         author's other repositories, to use Mathlib's Hypergraph, and to formalize only the
         route of the paper needed for the main result, with Nenadov's proof of Lemma 5.1. Later,
         one instruction to adjust the repository to the Palomar submission standards of the
-        maintainer.
+        maintainer, and one to use the public main branch of HypergraphContainers, which proves
+        Theorem E of Campos and Samotij.
   spend_usd: "not tracked"
   notes: >-
     Claude Code wrote the Lean code, the README and this file at the request of Gabriel Dahia.
     Later, the agent moved Challenge.lean and Solution.lean to InducedRamseyPalomar/, removed
     Challenge from the default build targets, added Remark 2.10 and the existence of a graph
     universal in one color to Challenge.lean and Solution.lean, and rewrote the README and this
-    file. Every proof is checked by Lean.
+    file. It then pinned HypergraphContainers to its public main branch, which no longer depends
+    on ExpectationThresholds, and imported the hypergraph definitions from HypergraphContainers
+    instead. Every proof is checked by Lean.
 
 fidelity:
   divergences: >-

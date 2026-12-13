@@ -5,7 +5,8 @@ Authors: Gabriel Dahia
 -/
 module
 
-public import ExpectationThresholds.Hypergraph.Degree
+public import HypergraphContainers.Hypergraph.Degree
+public import HypergraphContainers.Hypergraph.Weight
 public import Mathlib.Data.Set.Finite.Powerset
 
 /-!
@@ -13,7 +14,7 @@ public import Mathlib.Data.Set.Finite.Powerset
 
 The notions on Mathlib's `Hypergraph` used by the container theorems, `Hypergraph.IsIndep`,
 `Hypergraph.IsUniform`, `Hypergraph.induce`, `Hypergraph.Covers` and `Hypergraph.weight`, come
-from the hypergraph library of <https://github.com/gdahia/ExpectationThresholds>.
+from the hypergraph library of <https://github.com/gdahia/HypergraphContainers>.
 This file adds `H.weakLink T`, the non-strict link `∂_T H` of Section 4 of Aragão, Campos, Dahia,
 Filipe and Marciano, *An exponential upper bound for induced Ramsey numbers*: it has the vertices
 of `H` and the edges `e \ T`.
