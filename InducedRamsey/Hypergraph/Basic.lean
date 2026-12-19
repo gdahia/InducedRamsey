@@ -5,22 +5,25 @@ Authors: Gabriel Dahia
 -/
 module
 
-public import HypergraphContainers.Hypergraph.Degree
-public import HypergraphContainers.Hypergraph.Weight
-public import Mathlib.Data.Set.Finite.Powerset
+public import HypergraphContainers.Hypergraph.Basic
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The non-strict link of a hypergraph
 
 The notions on Mathlib's `Hypergraph` used by the container theorems, `Hypergraph.IsIndep`,
-`Hypergraph.IsUniform`, `Hypergraph.induce`, `Hypergraph.Covers` and `Hypergraph.weight`, come
-from the hypergraph library of <https://github.com/gdahia/HypergraphContainers>.
-This file adds `H.weakLink T`, the non-strict link `∂_T H` of Section 4 of Aragão, Campos, Dahia,
-Filipe and Marciano, *An exponential upper bound for induced Ramsey numbers*: it has the vertices
-of `H` and the edges `e \ T`.
+`Hypergraph.IsUniform`, `Hypergraph.induce`, `Hypergraph.Covers` and `Hypergraph.weight`, come from
+the hypergraph library of <https://github.com/gdahia/HypergraphContainers>. This file adds the
+non-strict link `∂_T H` of Section 4 of Aragão, Campos, Dahia, Filipe and Marciano,
+*An exponential upper bound for induced Ramsey numbers*.
+
+## Main definitions
+
+* `Hypergraph.weakLink`: the hypergraph `∂_T H` with the vertices of `H` and the edges `e \ T`.
 -/
 
-@[expose] public section
+public section
 
 open scoped Hypergraph
 
@@ -30,7 +33,7 @@ variable {α : Type*}
 
 /-- The *non-strict link* `∂_T H` of `H` with respect to `T`: it has the vertices of `H` and
 the edges `e \ T` for the edges `e` of `H`. -/
-@[simps]
+@[expose, simps]
 def weakLink (H : Hypergraph α) (T : Set α) : Hypergraph α where
   vertexSet := V(H)
   edgeSet := (· \ T) '' E(H)
@@ -39,8 +42,11 @@ def weakLink (H : Hypergraph α) (T : Set α) : Hypergraph α where
     exact Set.sdiff_subset.trans he.subset_vertexSet
 
 /-- An independent set of the non-strict link `∂_T H` is independent in `H`. -/
-lemma IsIndep.of_link {H : Hypergraph α} {T I : Set α} (hI : (H.weakLink T).IsIndep I) :
-    H.IsIndep I :=
-  ⟨hI.1, fun e he hsub ↦ hI.2 (e \ T) ⟨e, he, rfl⟩ (Set.sdiff_subset.trans hsub)⟩
+lemma IsIndep.of_weakLink {H : Hypergraph α} {T I : Set α} (hI : (H.weakLink T).IsIndep I) :
+    H.IsIndep I := by
+  obtain ⟨hIV, hI⟩ := hI
+  refine ⟨hIV, ?_⟩
+  intro e he hsub
+  exact hI (e \ T) ⟨e, he, rfl⟩ (Set.sdiff_subset.trans hsub)
 
 end Hypergraph

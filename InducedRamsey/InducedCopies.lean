@@ -5,21 +5,27 @@ Authors: Gabriel Dahia
 -/
 module
 
-public import InducedRamsey.Hypergraph.Basic
+public import Mathlib.Combinatorics.Hypergraph.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Fin.Basic
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The hypergraph of induced copies
 
-For graphs `F`, `G'` and `G` with `G' ≤ G`, `SimpleGraph.inducedCopies F G' G` is the hypergraph
-`𝔍_{F, G', G}` of Definition 2.1 of Aragão, Campos, Dahia, Filipe and Marciano,
-*An exponential upper bound for induced Ramsey numbers*: its vertices are the vertices of `G`, and
-its edges are the vertex sets of the copies of `F` in `G'` that are induced in `G`.
+The hypergraph of Definition 2.1 of Aragão, Campos, Dahia, Filipe and Marciano,
+*An exponential upper bound for induced Ramsey numbers*, and the two operations on graphs that the
+proof combines it with.
 
-We also define the graph `F.deleteLast` obtained from a graph on `Fin n` by deleting its last
-vertex, written `F⁻` in the paper, and the colour classes `G.colourClass c i` of a colouring
-`c : Sym2 V → κ` of the edges of `G`.
+## Main definitions
+
+* `SimpleGraph.inducedCopies`: for graphs `G' ≤ G`, the hypergraph `𝔍_{F, G', G}` on the vertices
+  of `G` whose edges are the vertex sets of the copies of `F` in `G'` that are induced in `G`.
+* `SimpleGraph.deleteLast`: the graph obtained from a graph `F` on `Fin n` by deleting its last
+  vertex, written `F⁻` in the paper.
+* `SimpleGraph.colorClass`: the graph of the edges of `G` that a coloring `c : Sym2 V → κ` gives
+  one color.
 -/
 
 @[expose] public section
@@ -34,14 +40,14 @@ variable {V W κ : Type*}
 def deleteLast {n : ℕ} (F : SimpleGraph (Fin n)) : SimpleGraph (Fin (n - 1)) :=
   F.comap (Fin.castLE (Nat.sub_le n 1))
 
-/-- The subgraph `G_i` of the edges of `G` that the colouring `c` gives colour `i`. -/
-def colourClass (G : SimpleGraph V) (c : Sym2 V → κ) (i : κ) : SimpleGraph V where
+/-- The subgraph of the edges of `G` that the coloring `c` gives color `i`. -/
+def colorClass (G : SimpleGraph V) (c : Sym2 V → κ) (i : κ) : SimpleGraph V where
   Adj x y := G.Adj x y ∧ c s(x, y) = i
-  symm := ⟨fun x y h ↦ ⟨h.1.symm, by rw [Sym2.eq_swap]; exact h.2⟩⟩
-  loopless := ⟨fun x h ↦ G.loopless.irrefl x h.1⟩
+  symm := ⟨fun x y ⟨h, hc⟩ ↦ ⟨h.symm, by rwa [Sym2.eq_swap]⟩⟩
+  loopless := ⟨fun x ⟨h, _⟩ ↦ G.loopless.irrefl x h⟩
 
-lemma colourClass_le (G : SimpleGraph V) (c : Sym2 V → κ) (i : κ) : G.colourClass c i ≤ G :=
-  fun _ _ h ↦ h.1
+lemma colorClass_le (G : SimpleGraph V) (c : Sym2 V → κ) (i : κ) : G.colorClass c i ≤ G :=
+  fun _ _ ⟨h, _⟩ ↦ h
 
 /-- The hypergraph `𝔍_{F, G', G}` on the vertices of `G` whose edges are the vertex sets of the
 copies of `F` in `G'` that are induced in `G`. -/
