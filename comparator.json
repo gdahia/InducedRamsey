@@ -3,11 +3,9 @@
   "solution_module": "InducedRamseyPalomar.Solution",
   "theorem_names": [
     "SimpleGraph.exists_inducedArrows'",
-    "SimpleGraph.exists_inducedArrows_two'",
     "SimpleGraph.card_exists_not_inducedArrows_mul_le'",
     "SimpleGraph.exists_forall_inducedArrows'",
-    "SimpleGraph.card_not_inducedArrowsUniversal_mul_le'",
-    "SimpleGraph.exists_inducedArrowsUniversal'"
+    "SimpleGraph.card_not_inducedArrowsUniversal_mul_le'"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

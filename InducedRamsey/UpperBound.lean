@@ -12,11 +12,12 @@ import InducedRamsey.BadGraphs
 /-!
 # An exponential upper bound for induced Ramsey numbers
 
-Theorems 1.1 and 1.2 of Aragão, Campos, Dahia, Filipe and Marciano,
+Theorem 1.2 of Aragão, Campos, Dahia, Filipe and Marciano,
 *An exponential upper bound for induced Ramsey numbers*,
 [arXiv:2509.22629](https://arxiv.org/abs/2509.22629), with the constant `5 * 300 = 1500` of their
 proof. For every `2 ≤ r` and every graph `H` on `k` vertices, some graph on `r ^ (1500 * r * k)`
 vertices has a monochromatic induced copy of `H` in every coloring of its edges with `r` colors.
+Theorem 1.1 of the paper is the case `r = 2`.
 
 By `InducedRamsey.exists_forall_not_isBad`, some graph `G` on this many vertices lies in no `𝓑(H)`,
 and such a graph has the required copies in every coloring.
@@ -24,7 +25,6 @@ and such a graph has the required copies in every coloring.
 ## Main statements
 
 * `SimpleGraph.exists_inducedArrows`: Theorem 1.2, for `r` colors.
-* `SimpleGraph.exists_inducedArrows_two`: Theorem 1.1, for two colors.
 -/
 
 public section
@@ -83,11 +83,5 @@ theorem exists_inducedArrows {r : ℕ} (hr : 2 ≤ r) {k : ℕ} (H : SimpleGraph
   · have : Nonempty (Fin (r ^ (1500 * r * k))) := ⟨⟨0, pow_pos (by grind) _⟩⟩
     obtain ⟨G, hG⟩ := InducedRamsey.exists_forall_not_isBad hr hk
     exact ⟨G, InducedRamsey.inducedArrows_of_not_isBad (by grind) hk (hG _ (fun _ ↦ le_rfl) _)⟩
-
-/-- **Theorem 1.1.** For every graph `H` on `k` vertices, some graph on `2 ^ (3000 * k)` vertices
-has a monochromatic induced copy of `H` in every coloring of its edges with two colors. -/
-theorem exists_inducedArrows_two {k : ℕ} (H : SimpleGraph (Fin k)) :
-    ∃ G : SimpleGraph (Fin (2 ^ (3000 * k))), G →ind[Fin 2] H := by
-  simpa [← mul_assoc] using exists_inducedArrows le_rfl H
 
 end SimpleGraph
