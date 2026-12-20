@@ -24,7 +24,7 @@ Theorem 1.1 of the paper, the exponential bound conjectured by Erdős.
 **Theorem 2** (`SimpleGraph.card_exists_not_inducedArrows_mul_le`). Let $r \ge 2$, let $k \ge 0$
 and let $N = r^{1500 r k}$. Then
 
-$$\left\lvert \lbrace G \mid G \notin \mathcal{A}\_{k, r}\rbrace\right\rvert \cdot 2^N \le
+$$\left\lvert \lbrace G \thinspace : G \notin \mathcal{A}\_{k, r}\rbrace\right\rvert \cdot 2^N \le
 2^{N(N - 1)/2}$$
 
 where $G$ ranges over the graphs on the vertex set $\lbrace0, \dots, N - 1\rbrace$, and
@@ -42,7 +42,7 @@ Theorems 2 and 3 are Remark 2.10 of the paper.
 **Theorem 4** (`SimpleGraph.card_not_inducedArrowsUniversal_mul_le`). Let $r \ge 2$, let $k \ge 0$
 and let $n \ge r^{1500 r k}$. Then
 
-$$\left\lvert \lbrace G \mid G \notin \mathcal{U}\_{k, r}\rbrace\right\rvert \cdot 2^n \le
+$$\left\lvert \lbrace G \thinspace : G \notin \mathcal{U}\_{k, r}\rbrace\right\rvert \cdot 2^n \le
 2^{n(n - 1)/2}$$
 
 where $G$ ranges over the graphs on the vertex set $\lbrace0, \dots, n - 1\rbrace$, and
