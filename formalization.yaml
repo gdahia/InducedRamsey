@@ -39,7 +39,8 @@ sources:
     note: >-
       The paper whose main results this project formalizes, posted at
       https://arxiv.org/abs/2509.22629. The extension lemma is proved by an argument of Rajko
-      Nenadov, which is not the proof in version 2 of the arXiv paper; see the divergences.
+      Nenadov, communicated personally, which is not the proof in version 2 of the arXiv paper;
+      see the divergences.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Towards an optimal hypergraph container lemma"
@@ -158,14 +159,14 @@ fidelity:
 
     Extension lemma. The proof of Lemma 5.1 is not the one in the paper, which applies a container
     theorem made for this purpose, Theorem 5.4, proved in Section 7. That theorem is not formalized.
-    The Lean proof follows an argument of Nenadov. It applies the general container theorem for sets
-    that are not Janson, Theorem 4.1, to the copies that interact little with the measure on the
-    existing copies, and then chooses a measure with small vertex degrees. Theorem 4.1 is therefore
-    proved in another form, with an additional parameter t and with p in place of p/q in the
-    condition on the sets to be contained. Some constants change as well: R is 2^(-6) pm/r instead
-    of 2^(-5) pm/r in Lemma 5.1, the sets W in Definition 2.6 have at least δ/(16r) instead of
-    δ/(8r) times the number of vertices, and the Janson parameter in Definition 6.1 has the factor
-    2^(-10) instead of 2^(-9).
+    The Lean proof follows an argument of Nenadov (personal communication). It applies the general
+    container theorem for sets that are not Janson, Theorem 4.1, to the copies that interact little
+    with the measure on the existing copies, and then chooses a measure with small vertex degrees.
+    Theorem 4.1 is therefore proved in another form, with an additional parameter t and with p in
+    place of p/q in the condition on the sets to be contained. Some constants change as well: R is
+    2^(-6) pm/r instead of 2^(-5) pm/r in Lemma 5.1, the sets W in Definition 2.6 have at least
+    δ/(16r) instead of δ/(8r) times the number of vertices, and the Janson parameter in Definition
+    6.1 has the factor 2^(-10) instead of 2^(-9).
 
     Other changes in the proof. The set S in Definition 6.1 has at least N/r^33 vertices instead of
     δ^(2/3) N = N/r^(100/3). Theorem 3.4 is stated for nonempty containers only, since every
