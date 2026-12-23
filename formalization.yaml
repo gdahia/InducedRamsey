@@ -174,7 +174,7 @@ fidelity:
     extension lemma, Lemma 3.1, is not formalized, as the main results do not use it.
 
 review:
-  status: "self-assessed"
+  status: "author-verified"
   reviewers: ["Gabriel Dahia"]
   notes: >-
     Gabriel Dahia, the maintainer of this project and an author of the paper, reviewed the
